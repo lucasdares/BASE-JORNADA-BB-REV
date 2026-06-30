@@ -2,10 +2,11 @@ import { useState } from "react";
 import { ArrowLeft, Briefcase, Clock, GraduationCap } from "lucide-react";
 
 type LoginPageProps = {
-  onLogin: (email: string, password: string, name: string) => Promise<void>;
+  onLogin: (email: string, password: string) => Promise<void>;
+  onSignup: (name: string, email: string, password: string) => Promise<void>;
 };
 
-export function LoginPage({ onLogin }: LoginPageProps) {
+export function LoginPage({ onLogin, onSignup }: LoginPageProps) {
   const [step, setStep] = useState(1);
   const [isLogin, setIsLogin] = useState(false);
   const [time, setTime] = useState("");
@@ -98,7 +99,8 @@ export function LoginPage({ onLogin }: LoginPageProps) {
             className="rounded-3xl border border-white/10 bg-white p-6 shadow-2xl"
             onSubmit={(event) => {
               event.preventDefault();
-              onLogin(email, password, name || "Aluno BB").catch((error) => {
+              const action = isLogin ? onLogin(email, password) : onSignup(name || "Aluno BB", email, password);
+              action.catch((error) => {
                 alert(error instanceof Error ? error.message : "Erro ao acessar sua conta.");
               });
             }}
@@ -112,7 +114,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
             {!isLogin && (
               <label className="mb-4 block">
                 <span className="mb-2 block text-sm font-bold text-slate-700">Nome</span>
-                <input value={name} onChange={(event) => setName(event.target.value)} className="w-full rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-bb-blue focus:ring-4 focus:ring-blue-50" placeholder="Seu nome" />
+                <input required value={name} onChange={(event) => setName(event.target.value)} className="w-full rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-bb-blue focus:ring-4 focus:ring-blue-50" placeholder="Seu nome" />
               </label>
             )}
             <label className="mb-4 block">

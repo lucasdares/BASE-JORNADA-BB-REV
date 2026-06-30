@@ -100,7 +100,7 @@ Colunas:
 - `email text not null`
 - `phone text`
 - `status text default 'active'`
-- `access_status text default 'active'`
+- `access_status text default 'pending'`
 - `created_at timestamptz`
 - `updated_at timestamptz`
 

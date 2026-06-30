@@ -14,7 +14,7 @@ export function App() {
   const [premiumModal, setPremiumModal] = useState(false);
   const [cineOpen, setCineOpen] = useState(false);
   const [cineLoading, setCineLoading] = useState(false);
-  const { user, isLoading, isAuthenticated, isPremium, login, logout, upgrade } = useAuth();
+  const { user, isLoading, isAuthenticated, isPremium, login, signup, logout, upgrade } = useAuth();
 
   useEffect(() => {
     if (isLoading) return;
@@ -47,6 +47,10 @@ export function App() {
       <LoginPage
         onLogin={async (email, password) => {
           await login(email, password);
+          setScreen("app");
+        }}
+        onSignup={async (name, email, password) => {
+          await signup(name, email, password);
           setScreen("app");
         }}
       />

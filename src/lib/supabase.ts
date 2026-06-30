@@ -14,6 +14,16 @@ export type Student = {
   updated_at: string;
 };
 
+export type Player = {
+  id: string;
+  slug: string;
+  name: string;
+  checkout_url: string | null;
+  support_whatsapp: string | null;
+  public_domain: string | null;
+  active: boolean;
+};
+
 export const isSupabaseConfigured = Boolean(env.supabaseUrl && env.supabaseAnonKey);
 
 export const supabase = createClient(
